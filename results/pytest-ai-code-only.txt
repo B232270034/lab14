@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.3, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/munkhjin/Documents/Codex/2026-12-18/en/work/rebuild
+configfile: pyproject.toml
+collecting ... collected 9 items
+
+tests_ai_code_only/test_behavior.py::test_original_email[abc-False] PASSED [ 11%]
+tests_ai_code_only/test_behavior.py::test_original_email[a@test.com-False] PASSED [ 22%]
+tests_ai_code_only/test_behavior.py::test_original_email[a@b.co-True] PASSED [ 33%]
+tests_ai_code_only/test_behavior.py::test_original_email[a@@b.co-True] PASSED [ 44%]
+tests_ai_code_only/test_behavior.py::test_original_email[@b.co-True] PASSED [ 55%]
+tests_ai_code_only/test_behavior.py::test_original_email[a@b-True] PASSED [ 66%]
+tests_ai_code_only/test_behavior.py::test_original_strength[abc1-weak] PASSED [ 77%]
+tests_ai_code_only/test_behavior.py::test_original_strength[abcdefgh-medium] PASSED [ 88%]
+tests_ai_code_only/test_behavior.py::test_original_strength[abcdefg1-strong] PASSED [100%]
+
+============================== 9 passed in 0.01s ===============================

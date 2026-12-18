@@ -1,0 +1,104 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.3, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/munkhjin/Documents/Codex/2026-12-18/en/work/rebuild
+configfile: pyproject.toml
+collecting ... collected 17 items
+
+tests_ai/test_validators.py::test_email[a@b.co-True] PASSED              [  5%]
+tests_ai/test_validators.py::test_email[-False] PASSED                   [ 11%]
+tests_ai/test_validators.py::test_email[abc-False] PASSED                [ 17%]
+tests_ai/test_validators.py::test_email[two-at] FAILED                   [ 23%]
+tests_ai/test_validators.py::test_email[no-domain-dot] FAILED            [ 29%]
+tests_ai/test_validators.py::test_email[empty-local] FAILED              [ 35%]
+tests_ai/test_validators.py::test_email[a@test.com-False] PASSED         [ 41%]
+tests_ai/test_validators.py::test_email[a@sub.test.com-True] PASSED      [ 47%]
+tests_ai/test_validators.py::test_email[a@.com-True] PASSED              [ 52%]
+tests_ai/test_validators.py::test_email[A@TEST.COM-False] FAILED         [ 58%]
+tests_ai/test_validators.py::test_strength[-weak] PASSED                 [ 64%]
+tests_ai/test_validators.py::test_strength[abcdef1-weak] PASSED          [ 70%]
+tests_ai/test_validators.py::test_strength[abcdefgh-medium] PASSED       [ 76%]
+tests_ai/test_validators.py::test_strength[12345678-medium] PASSED       [ 82%]
+tests_ai/test_validators.py::test_strength[!!!!!!!!-medium] PASSED       [ 88%]
+tests_ai/test_validators.py::test_strength[abcdefg1-strong] PASSED       [ 94%]
+tests_ai/test_validators.py::test_strength[\u0410\u0411\u0412\u0413\u0414\u0415\u04012!-strong] PASSED [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_email[two-at] ______________________________
+
+address = 'a@@b.co', expected = False
+
+    @pytest.mark.parametrize("address,expected", [
+        ("a@b.co", True), ("", False), ("abc", False),
+        pytest.param("a@@b.co", False, id="two-at"),
+        pytest.param("a.b@local", False, id="no-domain-dot"),
+        pytest.param("@b.co", False, id="empty-local"),
+        ("a@test.com", False), ("a@sub.test.com", True),
+        ("a@.com", True), ("A@TEST.COM", False),
+    ])
+    def test_email(address, expected):
+>       assert is_valid_email(address) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.co')
+
+tests_ai/test_validators.py:14: AssertionError
+__________________________ test_email[no-domain-dot] ___________________________
+
+address = 'a.b@local', expected = False
+
+    @pytest.mark.parametrize("address,expected", [
+        ("a@b.co", True), ("", False), ("abc", False),
+        pytest.param("a@@b.co", False, id="two-at"),
+        pytest.param("a.b@local", False, id="no-domain-dot"),
+        pytest.param("@b.co", False, id="empty-local"),
+        ("a@test.com", False), ("a@sub.test.com", True),
+        ("a@.com", True), ("A@TEST.COM", False),
+    ])
+    def test_email(address, expected):
+>       assert is_valid_email(address) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a.b@local')
+
+tests_ai/test_validators.py:14: AssertionError
+___________________________ test_email[empty-local] ____________________________
+
+address = '@b.co', expected = False
+
+    @pytest.mark.parametrize("address,expected", [
+        ("a@b.co", True), ("", False), ("abc", False),
+        pytest.param("a@@b.co", False, id="two-at"),
+        pytest.param("a.b@local", False, id="no-domain-dot"),
+        pytest.param("@b.co", False, id="empty-local"),
+        ("a@test.com", False), ("a@sub.test.com", True),
+        ("a@.com", True), ("A@TEST.COM", False),
+    ])
+    def test_email(address, expected):
+>       assert is_valid_email(address) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.co')
+
+tests_ai/test_validators.py:14: AssertionError
+_________________________ test_email[A@TEST.COM-False] _________________________
+
+address = 'A@TEST.COM', expected = False
+
+    @pytest.mark.parametrize("address,expected", [
+        ("a@b.co", True), ("", False), ("abc", False),
+        pytest.param("a@@b.co", False, id="two-at"),
+        pytest.param("a.b@local", False, id="no-domain-dot"),
+        pytest.param("@b.co", False, id="empty-local"),
+        ("a@test.com", False), ("a@sub.test.com", True),
+        ("a@.com", True), ("A@TEST.COM", False),
+    ])
+    def test_email(address, expected):
+>       assert is_valid_email(address) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('A@TEST.COM')
+
+tests_ai/test_validators.py:14: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email[two-at] - AssertionError: asse...
+FAILED tests_ai/test_validators.py::test_email[no-domain-dot] - AssertionErro...
+FAILED tests_ai/test_validators.py::test_email[empty-local] - AssertionError:...
+FAILED tests_ai/test_validators.py::test_email[A@TEST.COM-False] - AssertionE...
+========================= 4 failed, 13 passed in 0.02s =========================
