@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.3, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/munkhjin/Documents/Codex/2026-12-18/en/work/rebuild
+configfile: pyproject.toml
+collecting ... collected 17 items
+
+tests_ai/test_validators.py::test_email[a@b.co-True] PASSED              [  5%]
+tests_ai/test_validators.py::test_email[-False] PASSED                   [ 11%]
+tests_ai/test_validators.py::test_email[abc-False] PASSED                [ 17%]
+tests_ai/test_validators.py::test_email[two-at] PASSED                   [ 23%]
+tests_ai/test_validators.py::test_email[no-domain-dot] PASSED            [ 29%]
+tests_ai/test_validators.py::test_email[empty-local] PASSED              [ 35%]
+tests_ai/test_validators.py::test_email[a@test.com-False] PASSED         [ 41%]
+tests_ai/test_validators.py::test_email[a@sub.test.com-True] PASSED      [ 47%]
+tests_ai/test_validators.py::test_email[a@.com-True] PASSED              [ 52%]
+tests_ai/test_validators.py::test_email[A@TEST.COM-False] PASSED         [ 58%]
+tests_ai/test_validators.py::test_strength[-weak] PASSED                 [ 64%]
+tests_ai/test_validators.py::test_strength[abcdef1-weak] PASSED          [ 70%]
+tests_ai/test_validators.py::test_strength[abcdefgh-medium] PASSED       [ 76%]
+tests_ai/test_validators.py::test_strength[12345678-medium] PASSED       [ 82%]
+tests_ai/test_validators.py::test_strength[!!!!!!!!-medium] PASSED       [ 88%]
+tests_ai/test_validators.py::test_strength[abcdefg1-strong] PASSED       [ 94%]
+tests_ai/test_validators.py::test_strength[\u0410\u0411\u0412\u0413\u0414\u0415\u04012!-strong] PASSED [100%]
+
+============================== 17 passed in 0.01s ==============================
