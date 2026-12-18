@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.3, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/munkhjin/Documents/Codex/2026-12-18/en/work/rebuild
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 46 items
+
+tests_ai/test_validators.py::test_email[a@b.co-True] PASSED              [  2%]
+tests_ai/test_validators.py::test_email[-False] PASSED                   [  4%]
+tests_ai/test_validators.py::test_email[abc-False] PASSED                [  6%]
+tests_ai/test_validators.py::test_email[two-at] PASSED                   [  8%]
+tests_ai/test_validators.py::test_email[no-domain-dot] PASSED            [ 10%]
+tests_ai/test_validators.py::test_email[empty-local] PASSED              [ 13%]
+tests_ai/test_validators.py::test_email[a@test.com-False] PASSED         [ 15%]
+tests_ai/test_validators.py::test_email[a@sub.test.com-True] PASSED      [ 17%]
+tests_ai/test_validators.py::test_email[a@.com-True] PASSED              [ 19%]
+tests_ai/test_validators.py::test_email[A@TEST.COM-False] PASSED         [ 21%]
+tests_ai/test_validators.py::test_strength[-weak] PASSED                 [ 23%]
+tests_ai/test_validators.py::test_strength[abcdef1-weak] PASSED          [ 26%]
+tests_ai/test_validators.py::test_strength[abcdefgh-medium] PASSED       [ 28%]
+tests_ai/test_validators.py::test_strength[12345678-medium] PASSED       [ 30%]
+tests_ai/test_validators.py::test_strength[!!!!!!!!-medium] PASSED       [ 32%]
+tests_ai/test_validators.py::test_strength[abcdefg1-strong] PASSED       [ 34%]
+tests_ai/test_validators.py::test_strength[\u0410\u0411\u0412\u0413\u0414\u0415\u04012!-strong] PASSED [ 36%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 39%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 41%]
+test_check_staff.py::test_id_conflict_only_later_owner PASSED            [ 43%]
+test_check_staff.py::test_same_owner_changed_contact PASSED              [ 45%]
+test_check_staff.py::test_missing[changes0-C1] PASSED                    [ 47%]
+test_check_staff.py::test_missing[changes1-C1] PASSED                    [ 50%]
+test_check_staff.py::test_missing[changes2-C2] PASSED                    [ 52%]
+test_check_staff.py::test_missing[changes3-C2] PASSED                    [ 54%]
+test_check_staff.py::test_missing[changes4-C2] PASSED                    [ 56%]
+test_check_staff.py::test_optional_absent PASSED                         [ 58%]
+test_check_staff.py::test_format[staff_id-S1234-V1] PASSED               [ 60%]
+test_check_staff.py::test_format[email-a@b.co;c@d.co-V2] PASSED          [ 63%]
+test_check_staff.py::test_format[email-a@b-V2] PASSED                    [ 65%]
+test_check_staff.py::test_format[ext_phone-123-V3] PASSED                [ 67%]
+test_check_staff.py::test_format[room-321a-V4] PASSED                    [ 69%]
+test_check_staff.py::test_format[hire_date-2025-02-29-V5] PASSED         [ 71%]
+test_check_staff.py::test_format[updated_at-20240901-V5] PASSED          [ 73%]
+test_check_staff.py::test_format[hire_date-2026-09-02-V6] PASSED         [ 76%]
+test_check_staff.py::test_valid_limits PASSED                            [ 78%]
+test_check_staff.py::test_spelling[firstname-\u0411o\u043b\u0434-S1] PASSED [ 80%]
+test_check_staff.py::test_spelling[lastname-\u0411\u0430 \u0442-S2] PASSED [ 82%]
+test_check_staff.py::test_spelling[education-\u041c\u0430\u0433\u0438\u0441\u0442\u0440 -S3] PASSED [ 84%]
+test_check_staff.py::test_spelling[job_title-\u0431\u0430\u0433\u0448-S4] PASSED [ 86%]
+test_check_staff.py::test_hyphen PASSED                                  [ 89%]
+test_check_staff.py::test_unknown_and_mismatch PASSED                    [ 91%]
+test_check_staff.py::test_reference_match PASSED                         [ 93%]
+test_check_staff.py::test_old PASSED                                     [ 95%]
+test_check_staff.py::test_cutoff_and_invalid_not_stale PASSED            [ 97%]
+test_check_staff.py::test_singletons PASSED                              [100%]
+
+============================== 46 passed in 0.03s ==============================

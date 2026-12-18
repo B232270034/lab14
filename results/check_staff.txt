@@ -1,0 +1,97 @@
+
+== Uniqueness ==
+  Мөр 104: U1 яг ижил мөр
+  Мөр 117: U2 өөр хүний ID
+  Мөр 144: U2 өөр хүний ID
+  Мөр 165: U1 яг ижил мөр
+  Мөр 227: U1 яг ижил мөр
+  Мөр 238: U2 өөр хүний ID
+  Мөр 241: U2 өөр хүний ID
+  Мөр 242: U1 яг ижил мөр
+  Мөр 275: U1 яг ижил мөр
+  Мөр 292: U1 яг ижил мөр
+
+== Completeness ==
+  Мөр 29: C1 email
+  Мөр 53: C2 room
+  Мөр 56: C1 email
+  Мөр 66: C1 email
+  Мөр 69: C1 email
+  Мөр 85: C2 ext_phone
+  Мөр 91: C2 room
+  Мөр 94: C2 ext_phone
+  Мөр 95: C1 room
+  Мөр 105: C1 email
+  Мөр 141: C1 email
+  Мөр 143: C1 email
+  Мөр 152: C2 room
+  Мөр 160: C1 email
+  Мөр 199: C2 room
+  Мөр 219: C2 room
+  Мөр 233: C2 ext_phone
+  Мөр 259: C2 room
+
+== Validity ==
+  Мөр 20: V2 email
+  Мөр 46: V6 hire_date
+  Мөр 58: V5 hire_date
+  Мөр 72: V2 email
+  Мөр 97: V2 email
+  Мөр 113: V2 email
+  Мөр 125: V2 email
+  Мөр 147: V5 hire_date
+  Мөр 151: V2 email
+  Мөр 163: V2 email
+  Мөр 243: V2 email
+  Мөр 270: V2 email
+  Мөр 274: V6 hire_date
+  Мөр 295: V5 hire_date
+
+== Consistency ==
+  Мөр 14: S1 firstname
+  Мөр 38: S2 firstname
+  Мөр 55: S2 lastname
+  Мөр 74: S1 firstname
+  Мөр 76: S3 education
+  Мөр 99: S1 firstname
+  Мөр 100: S2 firstname
+  Мөр 102: S2 lastname
+  Мөр 118: S1 firstname
+  Мөр 122: S3 education
+  Мөр 130: S3 education
+  Мөр 172: S2 firstname
+  Мөр 182: S3 education
+  Мөр 186: S1 lastname
+  Мөр 218: S2 lastname
+  Мөр 225: S3 education
+  Мөр 229: S3 education
+  Мөр 262: S1 firstname
+  Мөр 288: S2 lastname
+
+== Accuracy ==
+  Мөр 36: A2 unit_name
+  Мөр 121: A2 unit_name
+  Мөр 149: A2 unit_name
+  Мөр 194: A2 unit_name
+  Мөр 231: A2 unit_name
+
+== Timeliness ==
+  Мөр 16: T1 updated_at
+  Мөр 21: T1 updated_at
+  Мөр 30: T1 updated_at
+  Мөр 191: T1 updated_at
+  Мөр 192: T1 updated_at
+  Мөр 256: T1 updated_at
+  Мөр 261: T1 updated_at
+  Мөр 282: T1 updated_at
+
+ДҮГНЭЛТ (нийт 296 мөр)
+Хэмжүүр         Зөрчилтэй мөр     Оноо
+Uniqueness                 10    96.6%
+Completeness               18    93.9%
+Validity                   14    95.3%
+Consistency                19    93.6%
+Accuracy                    5    98.3%
+Timeliness                  8    97.3%
+
+k-anonymity (unit_id, job_title, education): ганц таарах (k=1) мөр — 61
